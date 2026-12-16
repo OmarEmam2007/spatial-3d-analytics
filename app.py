@@ -1,3 +1,4 @@
+import io
 import json
 import hashlib
 import numpy as np
@@ -326,7 +327,7 @@ def get_builtin_dataset(preset_name: str) -> pd.DataFrame:
 
 @st.cache_data
 def run_ml_engine(df_json: str, num_cols: list, x_col: str, y_col: str, z_col: str, k_clusters: int, contamination: float):
-    df = pd.read_json(df_json, orient="split")
+    df = pd.read_json(io.StringIO(df_json), orient="split")
     X_all = df[num_cols].values
     scaler_all = StandardScaler()
     X_all_scaled = scaler_all.fit_transform(X_all)
